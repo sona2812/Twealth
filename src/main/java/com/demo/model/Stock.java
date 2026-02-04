@@ -16,6 +16,8 @@ public class Stock {
     private String symbol;
     private String companyName;
     private Double currentPrice;
+    // Price at which this stock was originally bought (cost price)
+    private Double costPrice;
     private Integer quantity;
 
     // Default constructor
@@ -23,10 +25,11 @@ public class Stock {
     }
 
     // Constructor with all fields
-    public Stock(String symbol, String companyName, Double currentPrice, Integer quantity) {
+    public Stock(String symbol, String companyName, Double currentPrice, Double costPrice, Integer quantity) {
         this.symbol = symbol;
         this.companyName = companyName;
         this.currentPrice = currentPrice;
+        this.costPrice = costPrice;
         this.quantity = quantity;
     }
 
@@ -61,6 +64,14 @@ public class Stock {
 
     public void setCurrentPrice(Double currentPrice) {
         this.currentPrice = currentPrice;
+    }
+
+    public Double getCostPrice() {
+        return costPrice;
+    }
+
+    public void setCostPrice(Double costPrice) {
+        this.costPrice = costPrice;
     }
 
     public Integer getQuantity() {

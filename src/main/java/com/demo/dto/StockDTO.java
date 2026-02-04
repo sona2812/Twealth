@@ -7,6 +7,8 @@ public class StockDTO {
     private String symbol;
     private String companyName;
     private Double currentPrice;
+    // Price at which the stock was bought
+    private Double costPrice;
     private Integer quantity;
     private Double totalValue;
 
@@ -15,10 +17,11 @@ public class StockDTO {
     }
 
     // Constructor to initialize all fields
-    public StockDTO(String symbol, String companyName, Double currentPrice, Integer quantity, Double totalValue) {
+    public StockDTO(String symbol, String companyName, Double currentPrice, Double costPrice, Integer quantity, Double totalValue) {
         this.symbol = symbol;
         this.companyName = companyName;
         this.currentPrice = currentPrice;
+        this.costPrice = costPrice;
         this.quantity = quantity;
         this.totalValue = totalValue;
     }
@@ -48,6 +51,14 @@ public class StockDTO {
         this.currentPrice = currentPrice;
     }
 
+    public Double getCostPrice() {
+        return costPrice;
+    }
+
+    public void setCostPrice(Double costPrice) {
+        this.costPrice = costPrice;
+    }
+
     public Integer getQuantity() {
         return quantity;
     }
@@ -67,7 +78,14 @@ public class StockDTO {
     // Convert a Stock entity to a StockDTO
     public static StockDTO fromEntity(Stock stock) {
         Double totalValue = stock.getCurrentPrice() * stock.getQuantity();
-        return new StockDTO(stock.getSymbol(), stock.getCompanyName(), stock.getCurrentPrice(), stock.getQuantity(), totalValue);
+        return new StockDTO(
+                stock.getSymbol(),
+                stock.getCompanyName(),
+                stock.getCurrentPrice(),
+                stock.getCostPrice(),
+                stock.getQuantity(),
+                totalValue
+        );
     }
 
     // Convert a StockDTO to a Stock entity (optional, for updates)
@@ -76,6 +94,7 @@ public class StockDTO {
         stock.setSymbol(this.symbol);
         stock.setCompanyName(this.companyName);
         stock.setCurrentPrice(this.currentPrice);
+        stock.setCostPrice(this.costPrice);
         stock.setQuantity(this.quantity);
         return stock;
     }
